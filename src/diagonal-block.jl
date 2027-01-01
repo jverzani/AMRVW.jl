@@ -119,7 +119,7 @@ function  eigen_values(a11::T, a12::T, a21::T, a22::T)::Tuple{Complex{T},Complex
     c = a11 * a22 - a12 * a21
 
     e1r, e1i, e2r, e2i = qdrtc(b,c) #qdrtc(one(b), b, c)
-    return  complex(e1r, e1i), complex(e2r, e2i)
+    return Complex{T}(e1r, e1i), Complex{T}(e2r, e2i)
 
 end
 
