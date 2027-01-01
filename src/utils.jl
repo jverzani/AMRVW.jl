@@ -72,7 +72,7 @@ function solve_simple_cases(ps::Vector{T}) where {T}
     elseif N == 3
         c,b,a = ps
         r1,i1, r2,i2 = quadratic_equation(a,b,c)
-        return S[complex(r1, i1), complex(r2, i2)]
+        return S[S(r1, i1), S(r2, i2)]
     end
 
     error("solve_simple_cases: too many coefficients")
@@ -106,7 +106,7 @@ function qdrtc(a::T, b::T, c::T) where {T <: Real}
         s = sqrt(-d)/a #imag
         return (r,s,r,-s)
     else
-        r = sqrt(d) * (sign(b) + iszero(b)) + b
+        r = sqrt(d) * (iszero(b) ? one(b) : sign(b)) + b
         return (r/a, zero(T), c/r, zero(T))
     end
 end
@@ -134,7 +134,7 @@ function qdrtc(b::T, c::T) where {T <: Real}
         s = sqrt(-d) #imag
         return (r,s,r,-s)
     else
-        r = sqrt(d) * (sign(b) + iszero(b)) + b
+        r = sqrt(d) * (iszero(b) ? one(b) : sign(b)) + b
         return (r, zero(T), c/r, zero(T))
     end
 end
